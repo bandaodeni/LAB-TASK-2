@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Task Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>My Task Board</h1>
+        <div class="task-counter">
+            Pending Tasks: <span id="task-counter">0</span>
+        </div>
+        <label for="priority-filter">Filter by Priority:</label>
+        <select id="priority-filter">
+            <option value="all">All Priorities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+        </select>
+        <button id="clear-done-btn">Clear All Done</button>
+    </header>
+
+    <main class="kanban-board">
+        <section class="kanban-column" id="todo">
+            <h2>To Do</h2>
+            <ul class="task-list" data-column="todo"></ul>
+            <button class="add-task-btn">+ Add Task</button>
+        </section>
+
+        <section class="kanban-column" id="inprogress">
+            <h2>In Progress</h2>
+            <ul class="task-list" data-column="inprogress"></ul>
+            <button class="add-task-btn">+ Add Task</button>
+        </section>
+
+        <section class="kanban-column" id="done">
+            <h2>Done</h2>
+            <ul class="task-list" data-column="done"></ul>
+            <button class="add-task-btn">+ Add Task</button>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="task-modal">
+        <div class="modal">
+            <h2 id="modal-header">Add New Task</h2>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+
+                <label for="task-title">Task Title</label>
+                <input type="text" id="task-title" required>
+
+                <label for="task-desc">Description</label>
+                <textarea id="task-desc" rows="3"></textarea>
+
+                <label for="task-priority">Priority</label>
+                <select id="task-priority" required>
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+                <label for="task-due">Due Date</label>
+                <input type="date" id="task-due">
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-btn">Cancel</button>
+                    <button type="submit" id="save-btn">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="taskmanager.js"></script>
+</body>
+</html>
